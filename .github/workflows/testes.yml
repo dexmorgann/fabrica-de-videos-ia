@@ -1,0 +1,69 @@
+name: testes
+
+# Confere a cada envio se as skills continuam funcionando:
+# 1. todos os scripts Python compilam;
+# 2. o exemplo de cada skill monta (roteiro -> tempo das palavras -> cenas), com voz muda e grátis;
+# 3. o exemplo do mapa renderiza de verdade em mp4 (rascunho), e o vídeo fica disponível para baixar.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  scripts:
+    name: scripts compilam
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m compileall -q skills
+
+  montar:
+    name: monta ${{ matrix.skill }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skill:
+          - colagem-narrada
+          - comparacao-narrada
+          - desafio-narrado
+          - dossie-narrado
+          - linha-do-tempo
+          - mapa-narrado
+          - personagem-narrado
+          - ranking-narrado
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python skills/${{ matrix.skill }}/scripts/produzir.py skills/${{ matrix.skill }}/exemplo --ate montar
+
+  render:
+    name: renderiza o exemplo do mapa
+    needs: montar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python skills/mapa-narrado/scripts/produzir.py skills/mapa-narrado/exemplo --rascunho
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-exemplo-mapa
+          path: |
+            skills/mapa-narrado/exemplo/saida/*.mp4
+            skills/mapa-narrado/exemplo/saida/folha.jpg
