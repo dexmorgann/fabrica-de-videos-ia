@@ -1,0 +1,42 @@
+{
+  "titulo": "A história do celular",
+  "formato": "9:16",
+  "tema": "noite",
+  "marca": { "arroba": "@seucanal", "cor": "#ffd34d" },
+  "voz": { "motor": "mudo" },
+  "linha": {
+    "titulo": "A história do *celular*",
+    "fonte": "Motorola, Vodafone, Sharp e Apple"
+  },
+  "cenas": [
+    {
+      "fala": "O primeiro celular pesava mais de um quilo. E a bateria durava meia hora.",
+      "titulo": "A história\ndo *celular*\nem 1 minuto"
+    },
+    {
+      "fala": "Em mil novecentos e setenta e três, um engenheiro da Motorola faz a primeira ligação de um celular. Ele ligou pro concorrente.",
+      "marco": { "data": "1973", "titulo": "A primeira ligação", "texto": "Martin Cooper, da Motorola, liga para o rival da AT&T", "cor": "azul", "na": "mil novecentos" }
+    },
+    {
+      "fala": "Dez anos depois, ele chega às lojas. Custava quase quatro mil dólares.",
+      "marco": { "data": "1983", "titulo": "Chega às lojas", "texto": "Motorola DynaTAC: US$ 3.995 e 30 minutos de conversa", "cor": "azul", "na": "Dez anos" }
+    },
+    {
+      "fala": "Em noventa e dois, alguém manda a primeira mensagem de texto. Dizia só: Feliz Natal.",
+      "marco": { "data": "3 dez 1992", "titulo": "O primeiro SMS", "texto": "A mensagem inteira: “Merry Christmas”", "cor": "azul", "na": "noventa e dois" }
+    },
+    {
+      "fala": "Segue o perfil, que agora acelera. Em dois mil, o celular ganha câmera.",
+      "marco": { "data": "2000", "titulo": "Ganha uma câmera", "texto": "No Japão, um dos primeiros modelos fazia fotos de 0,11 megapixel", "cor": "azul", "na": "dois mil" }
+    },
+    {
+      "fala": "E em dois mil e sete, o iPhone tira o teclado e muda tudo.",
+      "marco": { "data": "2007", "titulo": "A tela de *toque*", "texto": "O iPhone troca o teclado por uma tela inteira", "cor": "destaque", "na": "dois mil e sete" }
+    },
+    {
+      "final": true,
+      "fala": "Qual foi o seu primeiro celular? Comenta aí.",
+      "cta": { "texto": "Qual foi o seu\n*primeiro* celular?", "botao": "Comenta aí" }
+    }
+  ]
+}

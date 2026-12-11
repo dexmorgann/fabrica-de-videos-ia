@@ -1,0 +1,30 @@
+{
+  "formato": "9:16",
+  "tema": "noite",
+  "marca": { "arroba": "@seucanal", "cor": "#ffd34d" },
+  "voz": { "motor": "mudo" },
+  "duelo": {
+    "titulo": "Terra *×* Marte",
+    "fonte": "NASA",
+    "a": { "nome": "Terra", "cor": "azul" },
+    "b": { "nome": "Marte", "cor": "vermelho" }
+  },
+  "cenas": [
+    { "fala": "Terra contra Marte. Cinco rodadas. Qual planeta ganha?",
+      "titulo": "Terra\n*contra*\nMarte" },
+    { "fala": "Primeira rodada: o dia. Na Terra, vinte e quatro horas. Em Marte, só trinta e nove minutos a mais. Empate.",
+      "criterio": { "nome": "Duração do dia", "a": "24 h", "b": "24 h 39 min", "vence": "empate", "na": "o dia", "revela": "Empate" } },
+    { "fala": "Luas. A Terra tem uma. Marte tem duas, Fobos e Deimos. Ponto pra Marte.",
+      "criterio": { "nome": "Luas", "a": 1, "b": 2, "melhor": "maior", "na": "Luas", "revela": "Ponto" } },
+    { "fala": "Montanha mais alta. O Everest tem quase nove quilômetros. O Monte Olimpo, em Marte, passa de vinte. Marte de novo.",
+      "criterio": { "nome": "Maior montanha", "a": "8,8 km", "b": "+ de 20 km", "vence": "b", "na": "Montanha", "revela": "Marte de novo" } },
+    { "fala": "Segue o perfil, que a Terra vai reagir.",
+      "placa": { "texto": "Segue pra ver *a virada*", "dura": 2.2 } },
+    { "fala": "Temperatura média. Aqui, quinze graus. Lá, sessenta e cinco abaixo de zero. Ponto pra Terra.",
+      "criterio": { "nome": "Temperatura média", "a": "15 °C", "b": "−65 °C", "vence": "a", "na": "Temperatura", "revela": "Ponto" } },
+    { "fala": "E o ar. Aqui tem oxigênio. Lá, quase tudo é gás carbônico. A Terra empata o jogo.",
+      "criterio": { "nome": "Ar", "a": "21% oxigênio", "b": "95% CO₂", "vence": "a", "na": "o ar", "revela": "A Terra empata" } },
+    { "final": true, "fala": "Dois a dois. Quem desempata é você: se mudaria pra Marte?",
+      "cta": { "texto": "Você se mudaria\npra *Marte*?", "botao": "Comenta aí" } }
+  ]
+}

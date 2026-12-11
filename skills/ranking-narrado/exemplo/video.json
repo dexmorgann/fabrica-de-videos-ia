@@ -1,0 +1,90 @@
+{
+  "titulo": "Os 5 prédios mais altos do mundo",
+  "formato": "9:16",
+  "tema": "noite",
+  "marca": {
+    "arroba": "@seucanal",
+    "cor": "#ffd34d"
+  },
+  "voz": {
+    "motor": "mudo"
+  },
+  "ranking": {
+    "titulo": "Os 5 prédios *mais altos* do mundo",
+    "unidade": " m",
+    "fonte": "CTBUH, 2026"
+  },
+  "cenas": [
+    {
+      "fala": "O prédio mais alto do mundo tem quase um quilômetro. Sabe quem vem atrás?",
+      "titulo": "Os 5 prédios\n*mais altos*\ndo mundo"
+    },
+    {
+      "fala": "Em quinto, o Ping An, na China, com quinhentos e noventa e nove metros.",
+      "item": {
+        "posicao": 5,
+        "nome": "Ping An",
+        "valor": 599,
+        "detalhe": "Shenzhen, China · 2017",
+        "cor": "azul",
+        "na": "Ping An"
+      }
+    },
+    {
+      "fala": "Em quarto, a Torre do Relógio de Meca. O relógio dela é o maior do planeta.",
+      "item": {
+        "posicao": 4,
+        "nome": "Torre do Relógio",
+        "valor": 601,
+        "detalhe": "Meca, Arábia Saudita · 2012",
+        "cor": "azul",
+        "na": "Torre"
+      }
+    },
+    {
+      "fala": "Segue o perfil que o pódio vem agora. Em terceiro, a Torre de Xangai, na China.",
+      "placa": {
+        "texto": "Segue pra não perder o *pódio*",
+        "dura": 2.4
+      },
+      "item": {
+        "posicao": 3,
+        "nome": "Torre de Xangai",
+        "valor": 632,
+        "detalhe": "Xangai, China · 2015",
+        "cor": "azul",
+        "na": "Torre de Xangai"
+      }
+    },
+    {
+      "fala": "Em segundo, a Merdeka, na Malásia, que só ficou pronta em dois mil e vinte e três.",
+      "item": {
+        "posicao": 2,
+        "nome": "Merdeka 118",
+        "valor": 679,
+        "detalhe": "Kuala Lumpur, Malásia · 2023",
+        "cor": "azul",
+        "na": "Merdeka"
+      }
+    },
+    {
+      "fala": "E em primeiro, o Burj Khalifa, em Dubai: oitocentos e vinte e oito metros, líder desde dois mil e dez.",
+      "item": {
+        "posicao": 1,
+        "nome": "Burj Khalifa",
+        "valor": 828,
+        "detalhe": "Dubai, Emirados Árabes · 2010",
+        "cor": "destaque",
+        "na": "Burj"
+      }
+    },
+    {
+      "final": true,
+      "fala": "Em qual desses você teria coragem de subir? Comenta aí.",
+      "cta": {
+        "texto": "Em qual você teria\n*coragem* de subir?",
+        "botao": "Comenta aí"
+      }
+    }
+  ]
+}

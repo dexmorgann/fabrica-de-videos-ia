@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{TITULO}}</title>
+<style>
+@font-face { font-family: "Titulo"; src: url("fontes/Anton-Regular.ttf"); }
+@font-face { font-family: "Texto"; src: url("fontes/DMSans.ttf"); font-weight: 100 1000; }
+html, body { margin: 0; background: #000; }
+#root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; }
+#palco { --tinta: #fff; --fraco: rgba(255,255,255,.6); --cartao: rgba(6,14,30,.88); --cartao-borda: rgba(255,255,255,.16); --sombra: rgba(0,0,0,.6); --contorno: #050912; --fundo-liso: #0a1426; position: absolute; inset: 0; overflow: hidden; background: #020611; font-family: "Texto", sans-serif; color: var(--tinta); }
+#palco > div { position: absolute; }
+.some { opacity: 0; will-change: transform, opacity; }
+
+.tema-noite { --fundo: radial-gradient(120% 80% at 50% 30%, #17263f 0%, #0b1322 65%, #060a14 100%); --tinta: #fff; --fraco: rgba(255,255,255,.55); --trilho: rgba(255,255,255,.07); --trilho-borda: rgba(255,255,255,.10); --apagado: .55; --sombra: rgba(0,0,0,.6); --cartao: rgba(10,18,32,.9); --cartao-borda: rgba(255,255,255,.14); --contorno: #0b0f18; --fundo-liso: #0e1829; }
+.tema-papel { --fundo: radial-gradient(120% 80% at 50% 30%, #f6eedc 0%, #eadfc6 70%, #dccfae 100%); --tinta: #2a2114; --fraco: rgba(42,33,20,.6); --trilho: rgba(60,45,20,.08); --trilho-borda: rgba(60,45,20,.16); --apagado: .6; --sombra: rgba(255,250,235,.7); --cartao: rgba(255,250,238,.95); --cartao-borda: rgba(60,45,20,.25); --contorno: #2a2114; --fundo-liso: #efe5cf; }
+.tema-claro { --fundo: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%); --tinta: #101828; --fraco: rgba(16,24,40,.55); --trilho: rgba(16,24,40,.06); --trilho-borda: rgba(16,24,40,.10); --apagado: .5; --sombra: rgba(255,255,255,.8); --cartao: rgba(255,255,255,.97); --cartao-borda: rgba(16,24,40,.14); --contorno: #101828; --fundo-liso: #f6f8fb; }
+.dq { color: var(--marca); }
+
+/* cabeçalho */
+.cabecalho { font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--fraco); }
+.cabecalho b { color: var(--tinta); font-weight: 900; }
+
+.titulo, .placa, .cta, .legenda { z-index: 8; } .fonte, .marca { z-index: 6; }
+
+/* água */
+.agua { inset: 0; overflow: hidden; z-index: 0; }
+.raios { position: absolute; left: -20%; top: -30%; width: 140%; height: 150%; background: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 70px, rgba(255,255,255,.13) 110px 150px, rgba(255,255,255,0) 190px 300px, rgba(255,255,255,.08) 340px 370px, rgba(255,255,255,0) 410px 520px); -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.5) 45%, transparent 85%); mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.5) 45%, transparent 85%); filter: blur(14px); }
+.poeira { position: absolute; inset: 0; } .poeira i { position: absolute; left: 0; top: 0; border-radius: 50%; background: #dff1ff; filter: blur(1px); }
+
+/* iceberg */
+.linha-agua { stroke: rgba(255,255,255,.55); stroke-width: .6; stroke-dasharray: 2 1.4; vector-effect: non-scaling-stroke; }
+.mini-iceberg { right: 70px; top: 190px; width: 150px; height: 640px; z-index: 5; filter: drop-shadow(0 10px 22px rgba(0,0,0,.45)); }
+.mini-iceberg svg, .grande-iceberg svg, .capa-iceberg svg { width: 100%; height: 100%; overflow: visible; }
+.grande-iceberg { position: absolute; right: 190px; top: 110px; width: 460px; height: 860px; filter: drop-shadow(0 24px 50px rgba(0,0,0,.55)); }
+.capa-iceberg { right: 150px; top: 120px; width: 420px; height: 820px; z-index: 2; filter: drop-shadow(0 24px 50px rgba(0,0,0,.5)); }
+
+/* cartão de camada */
+.cartao-camada { inset: 0; z-index: 9; }
+.cartao-camada .veu { position: absolute; inset: 0; background: radial-gradient(90% 90% at 35% 50%, rgba(0,0,0,.25), rgba(0,0,0,.62)); }
+.cartao-camada .txt { position: absolute; left: 150px; top: 250px; width: 1000px; }
+.cartao-camada .rot { font-weight: 900; font-size: 54px; letter-spacing: 16px; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.cartao-camada .num { font-family: "Titulo"; font-size: 420px; line-height: .92; color: var(--marca); text-shadow: 0 14px 40px rgba(0,0,0,.5); }
+.cartao-camada .nm { font-family: "Titulo"; font-size: 96px; line-height: 1.05; text-transform: uppercase; text-shadow: 0 8px 26px rgba(0,0,0,.6); }
+
+.cartao-camada .preto { position: absolute; inset: 0; background: #000; }
+.cartao-camada .cont { position: absolute; inset: 0; overflow: hidden; }
+.cartao-camada .azul { position: absolute; inset: -6%; background: radial-gradient(55% 60% at 45% 35%, hsl(214 95% var(--luz)) 0%, hsl(222 90% calc(var(--luz) * .45)) 45%, #01030a 100%); }
+.cartao-camada .trilha { position: absolute; left: 150px; bottom: 70px; font-weight: 700; font-size: 34px; color: rgba(255,255,255,.85); letter-spacing: 1px; }
+/* placa do item e camada atual */
+.faixa-camada { left: 250px; top: 44px; z-index: 6; font-weight: 900; font-size: 26px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.placa-item { left: 250px; top: 78px; z-index: 6; display: flex; align-items: center; gap: 22px; }
+.placa-item .nome { font-family: "Titulo"; font-size: 62px; line-height: 1; text-transform: uppercase; text-shadow: 0 6px 20px rgba(0,0,0,.6); white-space: nowrap; }
+.placa-item .selo { font-weight: 900; font-size: 24px; letter-spacing: 1.5px; text-transform: uppercase; padding: 7px 18px 8px; border-radius: 999px; white-space: nowrap; }
+
+/* moldura e mídia */
+.moldura { z-index: 2; border-radius: 14px; overflow: hidden; background: rgba(0,0,0,.38); box-shadow: 0 22px 60px rgba(0,0,0,.55), 0 0 0 3px rgba(255,255,255,.14); opacity: 0; }
+.midia { position: absolute; inset: 0; overflow: hidden; }
+.midia .borrao { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(30px) brightness(.45); }
+.midia .img { position: absolute; inset: 0; background-position: center; background-repeat: no-repeat; will-change: transform; }
+.midia .img.caber { background-size: contain; } .midia .img.cobrir { background-size: cover; }
+.midia .mleg { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 26px 16px; font-weight: 800; font-size: 30px; text-align: center; background: linear-gradient(180deg, transparent, rgba(0,0,0,.8)); }
+.falta { position: absolute; inset: 26px; border: 4px dashed rgba(255,255,255,.35); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 30px 60px; }
+.falta b { font-family: "Titulo"; font-size: 50px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,.55); }
+.falta span { font-weight: 800; font-size: 40px; line-height: 1.2; }
+.falta small { font-weight: 600; font-size: 26px; color: rgba(255,255,255,.6); }
+.falta em { font-style: normal; font-family: monospace; font-size: 22px; color: rgba(255,255,255,.4); }
+
+/* janela genérica de computador antigo (desenho próprio, sem marca) */
+.tipo-janela { display: flex; align-items: center; justify-content: center; }
+.janela { width: 1060px; background: #ece9df; border: 3px solid #5f6b86; border-radius: 10px 10px 4px 4px; box-shadow: 10px 14px 0 rgba(0,0,0,.35); color: #15171c; overflow: hidden; }
+.janela .barra { display: flex; align-items: center; gap: 8px; padding: 12px 14px 12px 18px; background: linear-gradient(180deg, #7186b8, #485a8c); color: #fff; font-weight: 800; font-size: 30px; }
+.janela .barra span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.janela .barra i { width: 26px; height: 24px; border-radius: 4px; background: rgba(255,255,255,.3); border: 2px solid rgba(255,255,255,.55); box-sizing: border-box; }
+.janela .barra i:last-child { background: #c8553d; }
+.janela .corpo { padding: 30px 36px 34px; min-height: 300px; font-size: 42px; line-height: 1.3; font-weight: 600; background: #fbfaf5; margin: 8px; border: 2px solid #b9b5a6; }
+.janela .corpo p { margin: 0 0 14px; min-height: 1.3em; } .janela .corpo p b { display: block; font-size: 28px; color: #5a6480; font-weight: 800; }
+.janela .corpo p.forte { font-weight: 900; color: #b3261e; }
+.janela .btn { display: inline-block; margin-top: 10px; padding: 8px 34px; border: 2px solid #6d6a5e; border-radius: 5px; background: #e4e1d5; font-weight: 800; font-size: 26px; }
+.janela.j-email .corpo { font-family: monospace; font-size: 36px; }
+.janela.j-chat .barra { background: linear-gradient(180deg, #5c9a7a, #386b52); }
+
+/* barra de endereço */
+.tipo-digitar { background: #05070c; display: flex; align-items: center; justify-content: center; }
+.navegador .end { display: flex; align-items: center; width: 1000px; padding: 26px 34px; border-radius: 12px; background: #fff; color: #111; font-family: monospace; font-size: 52px; font-weight: 700; box-shadow: 0 0 0 5px #48556f, 0 20px 50px rgba(0,0,0,.6); }
+.navegador .end em { font-style: normal; color: #8a8f9a; } .navegador .end i { width: 4px; height: 56px; background: #111; margin-left: 4px; }
+
+/* data grande */
+.datao { left: 290px; top: 600px; z-index: 7; font-family: "Titulo"; font-size: 230px; line-height: 1; color: #fff; -webkit-text-stroke: 5px #000; paint-order: stroke fill; text-shadow: 0 12px 34px rgba(0,0,0,.7); transform-origin: 0 100%; }
+
+/* peças fixas */
+.titulo { font-family: "Titulo"; text-transform: uppercase; line-height: 1.06; text-align: center; text-shadow: 0 6px 24px var(--sombra); }
+.placa { background: var(--cartao); border: 2px solid var(--cartao-borda); border-left: 12px solid var(--marca); border-radius: 20px; padding: 22px 30px 26px; box-shadow: 0 12px 36px rgba(0,0,0,.4); }
+.placa b { display: block; font-weight: 800; line-height: 1.15; }
+.placa small { display: block; opacity: .82; margin-top: 8px; line-height: 1.25; }
+.fonte { font-size: 24px; font-weight: 500; color: var(--fraco); }
+.marca { color: var(--fraco); font-weight: 700; letter-spacing: 1px; }
+.legenda { text-align: center; font-weight: 900; text-transform: uppercase; line-height: 1.1; -webkit-text-stroke: 10px var(--contorno); paint-order: stroke fill; color: #fff; }
+.legenda span { display: inline-block; opacity: .35; margin: 0 .13em; }
+.legenda span.dito { opacity: 1; }
+.legenda span.agora { opacity: 1; color: var(--marca); transform: scale(1.08); }
+.cta { text-align: center; background: var(--cartao); border: 2px solid var(--cartao-borda); border-radius: 28px; padding: 32px 36px; box-shadow: 0 16px 48px rgba(0,0,0,.5); }
+.cta .ctatxt { font-weight: 800; line-height: 1.15; }
+.cta .botao { display: inline-block; margin-top: 22px; background: var(--marca); color: var(--sobre-marca, #111); font-weight: 900; border-radius: 999px; padding: 14px 44px 16px; }
+.cta .arroba { margin-top: 16px; opacity: .7; font-weight: 600; }
+
+.vert .titulo { left: 60px; right: 60px; top: 300px; font-size: 104px; }
+.vert .placa { left: 70px; right: 70px; top: 1010px; } .vert .placa b { font-size: 52px; } .vert .placa small { font-size: 36px; }
+.vert .legenda { left: 60px; right: 60px; bottom: 430px; font-size: 72px; }
+.vert .fonte { left: 60px; right: 60px; bottom: 400px; text-align: center; }
+.vert .marca { left: 0; right: 0; top: 150px; text-align: center; font-size: 30px; }
+.vert .cta { left: 90px; right: 90px; top: 620px; padding: 26px 30px; } .vert .cta .ctatxt { font-size: 52px; } .vert .cta .botao { font-size: 40px; margin-top: 16px; } .vert .cta .arroba { font-size: 30px; margin-top: 10px; }
+
+.sem-agua { background: radial-gradient(120% 70% at 50% 38%, #16233c 0%, #0a1222 60%, #04070f 100%) !important; }
+.vert .placa-item { left: 44px; right: 44px; top: 196px; flex-direction: column; align-items: flex-start; gap: 12px; }
+.vert .placa-item .nome { font-size: 68px; }
+.vert .placa-item .selo { font-size: 28px; }
+.vert .datao { left: 70px; top: 1030px; font-size: 210px; }
+.legenda.citacao span.agora { color: #fff; }
+.legenda.citacao::before { content: '"'; color: var(--marca); margin-right: .1em; }
+
+.horiz .titulo { left: 130px; width: 1100px; top: 300px; font-size: 124px; text-align: left; }
+.horiz .placa { left: 560px; width: 800px; top: 440px; } .horiz .placa b { font-size: 48px; } .horiz .placa small { font-size: 32px; }
+.horiz .legenda { left: 200px; right: 200px; bottom: 70px; font-size: 60px; }
+.horiz .fonte { left: 90px; bottom: 26px; }
+.horiz .marca { right: 60px; top: 60px; font-size: 28px; }
+.horiz .cta { left: 580px; top: 330px; width: 760px; } .horiz .cta .ctatxt { font-size: 52px; } .horiz .cta .botao { font-size: 40px; } .horiz .cta .arroba { font-size: 30px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="{{ID}}" data-start="0" data-width="{{W}}" data-height="{{H}}" data-duration="{{DUR}}">
+  <div id="palco" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="0"></div>
+{{AUDIO}}
+</div>
+<script src="gsap.min.js"></script>
+<script src="video.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

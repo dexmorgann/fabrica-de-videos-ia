@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{TITULO}}</title>
+<style>
+@font-face { font-family: "Titulo"; src: url("fontes/Anton-Regular.ttf"); }
+@font-face { font-family: "Texto"; src: url("fontes/DMSans.ttf"); font-weight: 100 1000; }
+html, body { margin: 0; background: #000; }
+#root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; }
+#palco { position: absolute; inset: 0; overflow: hidden; background: var(--mar); font-family: "Texto", sans-serif; color: var(--tinta); }
+#palco svg { position: absolute; inset: 0; }
+.camada { position: absolute; inset: 0; pointer-events: none; }
+.camada > div { position: absolute; opacity: 0; will-change: transform, opacity; }
+
+/* temas */
+.tema-noite { --mar: radial-gradient(120% 90% at 50% 40%, #12233b 0%, #0a1424 70%, #060c17 100%); --terra: #223a59; --borda: #40618a; --uf: #5b7da8; --grade: rgba(140,170,210,.10); --veu: #060c17; --tinta: #fff; --sombra: rgba(0,0,0,.65); --cartao: rgba(8,16,30,.86); --cartao-borda: rgba(255,255,255,.14); }
+.tema-papel { --mar: radial-gradient(120% 90% at 50% 40%, #f3ead6 0%, #e8dcc0 75%, #d9caa6 100%); --terra: #cdb98c; --borda: #8f7b52; --uf: #a08a5c; --grade: rgba(90,70,30,.12); --veu: #efe4cb; --tinta: #2a2114; --sombra: rgba(255,250,235,.8); --cartao: rgba(255,250,238,.94); --cartao-borda: rgba(60,45,20,.25); }
+.tema-atlas { --mar: linear-gradient(180deg, #8fcbe6 0%, #a9d9ee 100%); --terra: #f6f2e4; --borda: #a9a48f; --uf: #bdb8a2; --grade: rgba(255,255,255,.35); --veu: #8fcbe6; --tinta: #14283a; --sombra: rgba(255,255,255,.85); --cartao: rgba(255,255,255,.95); --cartao-borda: rgba(20,40,58,.18); }
+
+/* mapa */
+.terra { fill: var(--terra); stroke: var(--borda); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.uf { fill: none; stroke: var(--uf); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.grade { fill: none; stroke: var(--grade); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.veu { fill: var(--veu); }
+.aceso { stroke: #fff; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.movido { stroke: #fff; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.rota { fill: none; stroke-width: 7; vector-effect: non-scaling-stroke; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(0,0,0,.5)); }
+
+/* peças sobre o mapa */
+.rotulo { left: 0; top: 0; color: var(--c, inherit); font-weight: 800; font-size: 40px; letter-spacing: .3px; white-space: nowrap; text-shadow: 0 0 10px var(--sombra), 0 2px 4px var(--sombra), 0 0 2px var(--sombra); }
+.rotulo.pequeno { font-size: 28px; font-weight: 700; }
+.rotulo.selo { font-family: "Titulo"; font-size: 46px; color: #111 !important; background: #fff; border: 5px solid var(--c, var(--marca)); padding: 2px 16px 6px; border-radius: 14px; text-shadow: none; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.alfinete { left: 0; top: 0; --c: var(--marca); }
+.alfinete .bola { position: absolute; left: -17px; top: -64px; width: 34px; height: 34px; border-radius: 50%; background: var(--c); border: 5px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.5); }
+.alfinete .haste { position: absolute; left: -3px; top: -26px; width: 6px; height: 26px; background: #fff; border-radius: 3px; }
+.alfinete .onda { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--c); }
+.alfinete .etiqueta { position: absolute; top: -84px; background: var(--cartao); border: 2px solid var(--cartao-borda); border-radius: 16px; padding: 10px 20px 12px; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.alfinete .etiqueta.dir { left: 38px; } .alfinete .etiqueta.esq { right: 38px; text-align: right; }
+.alfinete .etiqueta b { display: block; font-size: 36px; font-weight: 800; }
+.alfinete .etiqueta small { display: block; font-size: 26px; opacity: .8; margin-top: 2px; }
+.cabeca { left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 6px solid var(--c); box-shadow: 0 0 18px var(--c); }
+.dq { color: var(--marca); }
+
+/* peças fixas na tela */
+.titulo { font-family: "Titulo"; text-transform: uppercase; line-height: 1.06; text-align: center; text-shadow: 0 6px 24px var(--sombra), 0 0 4px var(--sombra); }
+.contador { text-align: center; }
+.contador .num { font-family: "Titulo"; line-height: 1; color: var(--marca); text-shadow: 0 6px 24px var(--sombra); font-variant-numeric: tabular-nums; }
+.contador .leg { font-weight: 700; margin-top: 10px; text-shadow: 0 2px 10px var(--sombra); }
+.placa { background: var(--cartao); border: 2px solid var(--cartao-borda); border-left: 12px solid var(--marca); border-radius: 20px; padding: 22px 30px 26px; box-shadow: 0 12px 36px rgba(0,0,0,.4); }
+.placa b { display: block; font-weight: 800; line-height: 1.15; }
+.placa small { display: block; opacity: .82; margin-top: 8px; line-height: 1.25; }
+.fonte { font-size: 24px; font-weight: 500; text-shadow: 0 1px 6px var(--sombra); }
+.marca { opacity: .5 !important; font-weight: 700; letter-spacing: 1px; text-shadow: 0 1px 6px var(--sombra); }
+.legenda { opacity: 1 !important; text-align: center; font-weight: 900; text-transform: uppercase; line-height: 1.1; -webkit-text-stroke: 10px #0b0f18; paint-order: stroke fill; color: #fff; }
+.legenda span { display: inline-block; opacity: .35; margin: 0 .13em; }
+.legenda span.dito { opacity: 1; }
+.legenda span.agora { opacity: 1; color: var(--marca); transform: scale(1.08); }
+.cta { text-align: center; background: var(--cartao); border: 2px solid var(--cartao-borda); border-radius: 28px; padding: 32px 36px; box-shadow: 0 16px 48px rgba(0,0,0,.5); }
+.cta .ctatxt { font-weight: 800; line-height: 1.15; }
+.cta .botao { display: inline-block; margin-top: 22px; background: var(--marca); color: #111; font-weight: 900; border-radius: 999px; padding: 14px 44px 16px; }
+.cta .arroba { margin-top: 16px; opacity: .7; font-weight: 600; }
+
+/* vertical 1080x1920: o topo e o rodapé ficam livres para os botões do aplicativo */
+.vert .titulo { left: 60px; right: 60px; top: 230px; font-size: 104px; }
+.vert .contador.topo { left: 40px; right: 40px; top: 250px; }
+.vert .contador.centro { left: 40px; right: 40px; top: 760px; }
+.vert .contador.base { left: 40px; right: 40px; bottom: 720px; }
+.vert .contador .num { font-size: 150px; } .vert .contador .leg { font-size: 40px; }
+.vert .placa { left: 70px; right: 70px; bottom: 690px; } .vert .placa b { font-size: 48px; } .vert .placa small { font-size: 34px; }
+.vert .legenda { left: 60px; right: 60px; bottom: 470px; font-size: 76px; }
+.vert .fonte { left: 60px; right: 60px; bottom: 400px; text-align: center; }
+.vert .marca { left: 0; right: 0; top: 150px; text-align: center; font-size: 30px; }
+.vert .cta { left: 90px; right: 90px; bottom: 700px; } .vert .cta .ctatxt { font-size: 56px; } .vert .cta .botao { font-size: 44px; } .vert .cta .arroba { font-size: 34px; }
+
+/* horizontal 1920x1080 */
+.horiz .titulo { left: 140px; right: 140px; top: 60px; font-size: 92px; }
+.horiz .contador.topo { right: 90px; top: 60px; text-align: right; }
+.horiz .contador.centro { left: 0; right: 0; top: 400px; }
+.horiz .contador.base { left: 90px; bottom: 230px; text-align: left; }
+.horiz .contador .num { font-size: 120px; } .horiz .contador .leg { font-size: 34px; }
+.horiz .placa { left: 90px; bottom: 230px; max-width: 760px; } .horiz .placa b { font-size: 44px; } .horiz .placa small { font-size: 30px; }
+.horiz .legenda { left: 200px; right: 200px; bottom: 80px; font-size: 62px; }
+.horiz .fonte { left: 60px; bottom: 30px; }
+.horiz .marca { right: 60px; bottom: 30px; font-size: 28px; }
+.horiz .cta { left: 560px; right: 560px; bottom: 250px; } .horiz .cta .ctatxt { font-size: 50px; } .horiz .cta .botao { font-size: 40px; } .horiz .cta .arroba { font-size: 30px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="{{ID}}" data-start="0" data-width="{{W}}" data-height="{{H}}" data-duration="{{DUR}}">
+  <div id="palco" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="0"></div>
+{{AUDIO}}
+</div>
+<script src="gsap.min.js"></script>
+<script src="dados/mundo.js"></script>
+<script src="dados/brasil.js"></script>
+<script src="video.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "titulo": "Desafio relâmpago",
+  "formato": "9:16",
+  "tema": "noite",
+  "marca": { "arroba": "@seucanal", "cor": "#ffd34d" },
+  "voz": { "motor": "mudo" },
+  "desafio": { "titulo": "Desafio *relâmpago*", "fonte": "NASA; governo da Austrália" },
+  "cenas": [
+    {
+      "fala": "Quatro desafios. Quase ninguém acerta os quatro. Valendo!",
+      "titulo": "4 desafios.\nVocê acerta\n*todos*?"
+    },
+    {
+      "fala": "Primeiro: qual é a capital da Austrália?",
+      "rodada": {
+        "tipo": "multipla",
+        "pergunta": "Qual é a capital da Austrália?",
+        "opcoes": ["Sydney", "Melbourne", "Canberra", "Perth"],
+        "certa": 3,
+        "tempo": 3,
+        "explica": "Sydney é a maior cidade, mas a capital é Canberra"
+      },
+      "revela": "É Canberra. Sydney é só a maior cidade."
+    },
+    {
+      "fala": "Verdadeiro ou falso: dá pra ver a Muralha da China lá da Lua.",
+      "rodada": {
+        "tipo": "verdadeiro_falso",
+        "pergunta": "A Muralha da China é visível da Lua a olho nu.",
+        "certa": false,
+        "tempo": 3,
+        "explica": "Da Lua, nenhuma construção humana aparece"
+      },
+      "revela": "Falso. Da Lua não dá pra ver nenhuma construção humana."
+    },
+    {
+      "fala": "Agora ache o número diferente.",
+      "rodada": {
+        "tipo": "intruso",
+        "rotulo": "Desafio 3 de 4",
+        "pergunta": "Ache o número diferente",
+        "base": "68",
+        "intruso": "86",
+        "grade": [5, 5],
+        "tempo": 4
+      },
+      "revela": "Estava bem aqui. Achou? Então segue o perfil."
+    },
+    {
+      "fala": "E o último. O cofre foi roubado no domingo de manhã. Quem está mentindo?",
+      "rodada": {
+        "tipo": "enigma",
+        "rotulo": "Desafio 4 de 4",
+        "contexto": "O cofre foi roubado no domingo de manhã.",
+        "pergunta": "Quem está mentindo?",
+        "suspeitos": [
+          { "nome": "Ana, cozinheira", "fala": "Eu estava preparando o almoço." },
+          { "nome": "Beto, jardineiro", "fala": "Eu estava regando as plantas." },
+          { "nome": "Caio, carteiro", "fala": "Eu estava entregando as cartas." }
+        ],
+        "culpado": 3,
+        "selo": "Mentiu",
+        "tempo": 5,
+        "explica": "Carteiro não entrega carta no domingo"
+      },
+      "revela": "O carteiro. Ninguém entrega carta no domingo."
+    },
+    {
+      "fala": "Quantos você acertou? Comenta a sua nota.",
+      "cta": { "texto": "Quantos você\n*acertou*?", "botao": "Comenta sua nota" }
+    }
+  ]
+}

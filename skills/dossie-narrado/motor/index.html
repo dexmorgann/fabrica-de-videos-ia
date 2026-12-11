@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{TITULO}}</title>
+<style>
+@font-face { font-family: "Titulo"; src: url("fontes/Anton-Regular.ttf"); }
+@font-face { font-family: "Texto"; src: url("fontes/DMSans.ttf"); font-weight: 100 1000; }
+html, body { margin: 0; background: #000; }
+#root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; background: #081120; font-family: "Texto", sans-serif; color: #fff;
+  --marca: #f4b52a; --tinta: #fff; --fraco: rgba(255,255,255,.58); --preto: #05080f; --papel: #f3ecd9; --vermelho: #ff5247; --verde: #3ddc84; }
+#fundo, #atras, #meio, #palco { position: absolute; inset: 0; overflow: hidden; }
+#fundo { z-index: 0; background: radial-gradient(120% 70% at 50% 34%, #1a2c4a 0%, #0c1629 62%, #060b16 100%); }
+#fundo .mapa { position: absolute; inset: -40px; background-size: cover; background-position: center; opacity: .5; filter: blur(3px) saturate(.9); }
+#fundo .grade { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 90px 90px; }
+#fundo .vinheta { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(6,11,22,0) 35%, rgba(6,11,22,.82) 100%); }
+#atras { z-index: 1; } #meio { z-index: 3; } #palco { z-index: 5; }
+/* tudo desce um pouco: o topo fica livre para os botões do aplicativo e a legenda não sobra no alto */
+#atras, #meio, #palco { top: 100px; } #palco { overflow: visible; }
+#atras > div, #meio > div, #palco > div { position: absolute; }
+.some { opacity: 0; will-change: transform, opacity; }
+.dq { color: var(--marca); }
+
+/* mídia real em moldura de foto */
+.quadro { background: #fbfaf6; border-radius: 8px; box-shadow: 0 22px 44px rgba(0,0,0,.55); }
+.quadro .jan { position: absolute; inset: 14px; overflow: hidden; background: #111; border-radius: 3px; }
+.quadro video, .quadro .img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background-size: cover; background-position: center; }
+.fantasma { background: #e9e5da; border-radius: 8px; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+
+/* textos */
+.data { left: 0; right: 0; text-align: center; font-family: "Titulo"; font-size: 210px; line-height: 1; color: var(--marca); text-shadow: 0 10px 34px rgba(0,0,0,.55); letter-spacing: 2px; }
+.rotulo, .etiqueta { font-weight: 800; white-space: nowrap; padding: 10px 26px 13px; box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+.rotulo { background: var(--preto); color: #fff; font-size: 46px; border: 2px solid rgba(255,255,255,.16); }
+.etiqueta { font-size: 44px; border-radius: 6px; }
+.carimbo { font-family: "Titulo"; text-transform: uppercase; line-height: 1; white-space: nowrap; padding: .08em .3em .14em; border: 12px solid currentColor; border-radius: 18px; background: rgba(5,8,15,.86); box-shadow: 0 16px 40px rgba(0,0,0,.55); letter-spacing: 3px; }
+
+/* celular desenhado */
+.celular { width: 560px; height: 900px; background: #0d1117; border-radius: 64px; border: 10px solid #2a3344; box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 0 0 0 3px #05070c; }
+.celular .tela { position: absolute; inset: 16px; border-radius: 46px; background: #f4f6fa; overflow: hidden; color: #121826; }
+.celular .ilha { position: absolute; left: 50%; top: 18px; width: 150px; height: 34px; margin-left: -75px; border-radius: 20px; background: #0d1117; }
+.celular .barra { position: absolute; left: 0; right: 0; top: 0; height: 132px; background: #1b2a44; color: #fff; font-weight: 800; font-size: 32px; display: flex; align-items: flex-end; padding: 0 30px 18px; box-sizing: border-box; }
+.celular .post { position: absolute; left: 22px; right: 22px; top: 160px; background: #fff; border-radius: 22px; padding: 24px 26px 26px; box-shadow: 0 6px 18px rgba(20,30,50,.16); }
+.celular .quem { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 28px; }
+.celular .quem i { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #b9c2d3, #7d8aa3); display: block; }
+.celular .quem small { display: block; font-weight: 500; font-size: 22px; color: #6a758a; }
+.celular .txt { margin-top: 18px; font-size: 40px; font-weight: 700; line-height: 1.2; min-height: 3.6em; }
+.celular .rodape { margin-top: 18px; padding-top: 14px; border-top: 2px solid #e6eaf1; font-size: 24px; font-weight: 600; color: #6a758a; }
+.celular .linhas { position: absolute; left: 22px; right: 22px; top: 620px; }
+.celular .linhas b { display: block; height: 22px; border-radius: 11px; background: #dfe4ec; margin-bottom: 20px; }
+.celular .aviso { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 22px; font-weight: 700; color: #8a94a8; letter-spacing: 2px; text-transform: uppercase; }
+
+/* documento de papel */
+.documento { width: 800px; background: var(--papel); color: #1d1a14; padding: 44px 46px 60px; box-sizing: border-box; font-family: "Courier New", monospace; box-shadow: 0 24px 50px rgba(0,0,0,.55);
+  clip-path: polygon(0 0,100% 0,100% calc(100% - 18px),95% 100%,90% calc(100% - 18px),85% 100%,80% calc(100% - 18px),75% 100%,70% calc(100% - 18px),65% 100%,60% calc(100% - 18px),55% 100%,50% calc(100% - 18px),45% 100%,40% calc(100% - 18px),35% 100%,30% calc(100% - 18px),25% 100%,20% calc(100% - 18px),15% 100%,10% calc(100% - 18px),5% 100%,0 calc(100% - 18px)); }
+.documento .tit { font-weight: 700; font-size: 40px; text-align: center; text-transform: uppercase; letter-spacing: 2px; padding-bottom: 20px; border-bottom: 4px solid #1d1a14; margin-bottom: 8px; }
+.documento .lin { display: flex; justify-content: space-between; gap: 24px; font-size: 34px; padding: 18px 0; border-bottom: 2px dashed rgba(29,26,20,.35); }
+.documento .lin b { font-weight: 700; text-align: right; }
+
+/* ficha de checagem */
+.ficha { width: 860px; background: rgba(8,14,26,.94); border: 2px solid rgba(255,255,255,.14); border-top: 12px solid var(--marca); border-radius: 22px; padding: 30px 36px 18px; box-sizing: border-box; box-shadow: 0 22px 48px rgba(0,0,0,.55); }
+.ficha .tit { font-family: "Titulo"; text-transform: uppercase; font-size: 62px; letter-spacing: 1px; margin-bottom: 12px; }
+.ficha .lin { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border-top: 2px solid rgba(255,255,255,.1); font-size: 38px; font-weight: 600; color: var(--fraco); }
+.ficha .lin b { font-weight: 900; font-size: 38px; padding: 8px 22px 10px; border-radius: 10px; white-space: nowrap; }
+
+/* linha do tempo */
+.linha { width: 900px; }
+.linha .tit { font-family: "Titulo"; text-transform: uppercase; font-size: 62px; margin-bottom: 26px; text-align: center; }
+.linha .it { display: flex; align-items: center; gap: 28px; margin-bottom: 26px; }
+.linha .it b { flex: 0 0 230px; text-align: center; font-family: "Titulo"; font-size: 66px; line-height: 1; padding: 14px 0 18px; border-radius: 12px; background: var(--marca); color: #111; }
+.linha .it span { font-size: 42px; font-weight: 700; line-height: 1.15; }
+
+/* número e barras */
+.numero { left: 0; right: 0; text-align: center; }
+.numero b { display: block; font-family: "Titulo"; font-size: 230px; line-height: 1; color: var(--marca); text-shadow: 0 10px 34px rgba(0,0,0,.55); }
+.numero span { display: inline-block; margin-top: 18px; background: var(--preto); padding: 10px 26px 13px; font-size: 44px; font-weight: 800; border: 2px solid rgba(255,255,255,.16); }
+.barras { width: 900px; }
+.barras .tit { display: inline-block; background: var(--preto); padding: 10px 26px 13px; font-size: 42px; font-weight: 800; border: 2px solid rgba(255,255,255,.16); margin-bottom: 30px; }
+.barras .it { margin-bottom: 22px; font-size: 36px; font-weight: 700; }
+.barras .tr { position: relative; height: 46px; margin-top: 8px; }
+.barras .tr i { position: absolute; left: 0; top: 0; bottom: 0; background: #8fa0b5; border-radius: 6px; }
+.barras .tr em { position: absolute; top: 0; line-height: 46px; padding-left: 14px; font-style: normal; font-weight: 900; }
+.barras .it.dest i { background: var(--marca); } .barras .it.dest { color: var(--marca); }
+
+/* respiro: tela de cor cheia */
+.respiro { inset: -100px 0 0 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 70px 420px; box-sizing: border-box; font-family: "Titulo"; font-size: 150px; line-height: 1.05; text-transform: uppercase; }
+.respiro .dq { color: inherit; text-decoration: underline; text-decoration-thickness: 12px; text-underline-offset: 14px; }
+
+/* chamada final */
+.cta { left: 90px; right: 90px; text-align: center; background: rgba(8,14,26,.95); border: 2px solid rgba(255,255,255,.16); border-radius: 28px; padding: 30px 30px 32px; box-shadow: 0 16px 48px rgba(0,0,0,.55); }
+.cta .ctatxt { font-weight: 800; font-size: 56px; line-height: 1.15; }
+.cta .botao { display: inline-block; margin-top: 18px; background: var(--marca); color: #111; font-weight: 900; font-size: 42px; border-radius: 999px; padding: 12px 46px 15px; }
+
+/* fixos: marca, fonte e legenda por frase */
+.marca { left: 0; right: 0; top: 120px; text-align: center; font-size: 34px; font-weight: 900; letter-spacing: 1px; color: #fff; opacity: .92; }
+.marca b { color: var(--marca); }
+.fonte { left: 64px; right: 64px; top: 1268px; font-size: 23px; font-weight: 500; color: var(--fraco); white-space: nowrap; overflow: hidden; }
+.legenda { left: 60px; top: 1306px; max-width: 960px; background: var(--preto); border-left: 10px solid var(--marca); padding: 16px 26px 20px; font-size: 46px; font-weight: 800; line-height: 1.22; box-shadow: 0 12px 30px rgba(0,0,0,.5); box-sizing: border-box; }
+.legenda span { opacity: .38; }
+.legenda span.dito { opacity: 1; }
+.legenda span.agora { opacity: 1; color: var(--marca); }
+.legenda.cit { border-left-color: #fff; font-style: italic; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="{{ID}}" data-start="0" data-width="{{W}}" data-height="{{H}}" data-duration="{{DUR}}">
+  <div id="fundo" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="0"><div class="mapa"></div><div class="grade"></div><div class="vinheta"></div></div>
+  <div id="atras"></div>
+  <div id="meio">
+{{QUADROS}}
+  </div>
+  <div id="palco"></div>
+{{AUDIO}}
+</div>
+<script src="gsap.min.js"></script>
+<script src="video.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "formato": "9:16",
+  "tema": "noite",
+  "marca": { "arroba": "@seucanal", "cor": "#ffd34d" },
+  "voz": { "motor": "mudo" },
+  "colagem": { "titulo": "3 erros na foto de *paisagem*", "creditos": "Imagens: ilustrações do exemplo" },
+  "cenas": [
+    { "fala": "Três erros que estragam a sua foto de paisagem. O terceiro quase todo mundo comete.",
+      "fotos": [ { "arquivo": "img/montanha.jpg", "forma": "cheia" } ],
+      "titulo": "3 erros\nna foto de\n*paisagem*" },
+    { "fala": "Erro um: horizonte torto. Parece detalhe, mas o olho percebe na hora. Ligue a grade da câmera e alinhe.",
+      "palavra": { "texto": "Erro 1", "na": "Erro um", "dura": 1.6, "pos": "meio" },
+      "fotos": [ { "arquivo": "img/mar-torto.jpg", "na": "horizonte torto", "legenda": "torto" },
+                 { "arquivo": "img/mar-reto.jpg", "na": "Ligue", "legenda": "alinhado" } ] },
+    { "fala": "Erro dois: fotografar ao meio-dia. A luz dura achata tudo. Volte no fim da tarde e a mesma cena ganha cor.",
+      "palavra": { "texto": "Erro 2", "na": "Erro dois", "dura": 1.6, "pos": "meio" },
+      "fotos": [ { "arquivo": "img/vale-meio-dia.jpg", "na": "fotografar", "legenda": "meio-dia" },
+                 { "arquivo": "img/vale-tarde.jpg", "na": "Volte", "legenda": "fim da tarde" } ] },
+    { "fala": "Segue o perfil, que o terceiro é o mais comum.",
+      "fotos": [ { "arquivo": "img/montanha.jpg", "forma": "cheia" } ],
+      "placa": { "texto": "Segue pra ver *o erro 3*" } },
+    { "fala": "Erro três: nada na frente. Sem primeiro plano, a foto fica vazia. Ponha uma pedra, uma flor, um caminho.",
+      "palavra": { "texto": "Erro 3", "na": "Erro três", "dura": 1.6, "pos": "meio" },
+      "fotos": [ { "arquivo": "img/lago-vazio.jpg", "na": "nada na frente", "legenda": "vazia" },
+                 { "arquivo": "img/lago-com-frente.jpg", "na": "Ponha", "legenda": "com primeiro plano" } ] },
+    { "fala": "Qual desses você já cometeu? Comenta aí.",
+      "fotos": [ { "arquivo": "img/mar-reto.jpg", "forma": "recorte" }, { "arquivo": "img/vale-tarde.jpg", "forma": "circulo" }, { "arquivo": "img/lago-com-frente.jpg", "forma": "recorte" } ],
+      "cta": { "texto": "Qual desses você\n*já cometeu*?", "botao": "Comenta aí", "em": 0.9 } }
+  ]
+}

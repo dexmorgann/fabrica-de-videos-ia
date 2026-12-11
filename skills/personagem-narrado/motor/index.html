@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{TITULO}}</title>
+<style>
+@font-face { font-family: "Titulo"; src: url("fontes/Anton-Regular.ttf"); }
+@font-face { font-family: "Texto"; src: url("fontes/DMSans.ttf"); font-weight: 100 1000; }
+html, body { margin: 0; background: #000; }
+#root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; }
+#palco { position: absolute; inset: 0; overflow: hidden; background: var(--fundo); font-family: "Texto", sans-serif; color: var(--tinta); }
+#palco > div { position: absolute; }
+.some { opacity: 0; will-change: transform, opacity; }
+
+.tema-noite { --fundo: radial-gradient(120% 80% at 50% 30%, #17263f 0%, #0b1322 65%, #060a14 100%); --tinta: #fff; --fraco: rgba(255,255,255,.55); --trilho: rgba(255,255,255,.07); --trilho-borda: rgba(255,255,255,.10); --apagado: .55; --sombra: rgba(0,0,0,.6); --cartao: rgba(10,18,32,.9); --cartao-borda: rgba(255,255,255,.14); --contorno: #0b0f18; --fundo-liso: #0e1829; }
+.tema-papel { --fundo: radial-gradient(120% 80% at 50% 30%, #f6eedc 0%, #eadfc6 70%, #dccfae 100%); --tinta: #2a2114; --fraco: rgba(42,33,20,.6); --trilho: rgba(60,45,20,.08); --trilho-borda: rgba(60,45,20,.16); --apagado: .6; --sombra: rgba(255,250,235,.7); --cartao: rgba(255,250,238,.95); --cartao-borda: rgba(60,45,20,.25); --contorno: #2a2114; --fundo-liso: #efe5cf; }
+.tema-claro { --fundo: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%); --tinta: #101828; --fraco: rgba(16,24,40,.55); --trilho: rgba(16,24,40,.06); --trilho-borda: rgba(16,24,40,.10); --apagado: .5; --sombra: rgba(255,255,255,.8); --cartao: rgba(255,255,255,.97); --cartao-borda: rgba(16,24,40,.14); --contorno: #101828; --fundo-liso: #f6f8fb; }
+.dq { color: var(--marca); }
+
+/* cabeçalho */
+.cabecalho { font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--fraco); }
+.cabecalho b { color: var(--tinta); font-weight: 900; }
+
+/* personagem */
+.boneco { width: 0; height: 0; transform-origin: 0 0; }
+
+/* quadro que o personagem apresenta */
+.quadro { background: var(--cartao); border: 3px solid var(--cartao-borda); border-top: 16px solid var(--marca); border-radius: 30px; box-shadow: 0 18px 48px rgba(0,0,0,.42); box-sizing: border-box; padding: 34px 44px 40px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.quadro .qtit { font-weight: 800; font-size: 34px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fraco); margin-bottom: 18px; text-align: center; }
+.quadro .qtxt { font-family: "Titulo"; text-transform: uppercase; line-height: 1.06; text-align: center; }
+.quadro .qsub { font-weight: 700; font-size: 40px; line-height: 1.2; text-align: center; margin-top: 20px; opacity: .85; }
+.quadro .qlista { display: flex; flex-direction: column; gap: 22px; }
+.quadro .qitem { display: flex; align-items: center; gap: 24px; font-weight: 800; line-height: 1.15; opacity: 0; }
+.quadro .qitem .num { flex: none; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--marca); color: var(--sobre-marca, #111); font-family: "Titulo"; display: flex; align-items: center; justify-content: center; }
+.quadro .qimg { flex: 1; border-radius: 16px; background-size: cover; background-position: center; margin: -6px -16px 0; }
+.quadro .qleg { font-weight: 800; font-size: 40px; text-align: center; margin-top: 18px; }
+
+/* balão */
+.balao { background: #fff; color: #16161d; font-family: "Titulo"; text-transform: uppercase; line-height: 1.05; padding: 20px 34px 24px; border-radius: 34px; border: 7px solid #1b1b26; white-space: nowrap; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.balao { transform-origin: 50% 100%; text-align: center; }
+.balao::after { content: ""; position: absolute; left: 50%; margin-left: -18px; bottom: -48px; width: 0; height: 0; border: 18px solid transparent; border-top: 30px solid #1b1b26; }
+.balao .dq { color: #d6336c; }
+
+/* peças fixas */
+.titulo { font-family: "Titulo"; text-transform: uppercase; line-height: 1.06; text-align: center; text-shadow: 0 6px 24px var(--sombra); }
+.placa { background: var(--cartao); border: 2px solid var(--cartao-borda); border-left: 12px solid var(--marca); border-radius: 20px; padding: 22px 30px 26px; box-shadow: 0 12px 36px rgba(0,0,0,.4); }
+.placa b { display: block; font-weight: 800; line-height: 1.15; }
+.placa small { display: block; opacity: .82; margin-top: 8px; line-height: 1.25; }
+.fonte { font-size: 24px; font-weight: 500; color: var(--fraco); }
+.marca { color: var(--fraco); font-weight: 700; letter-spacing: 1px; }
+.legenda { text-align: center; font-weight: 900; text-transform: uppercase; line-height: 1.1; -webkit-text-stroke: 10px var(--contorno); paint-order: stroke fill; color: #fff; }
+.legenda span { display: inline-block; opacity: .35; margin: 0 .13em; }
+.legenda span.dito { opacity: 1; }
+.legenda span.agora { opacity: 1; color: var(--marca); transform: scale(1.08); }
+.cta { text-align: center; background: var(--cartao); border: 2px solid var(--cartao-borda); border-radius: 28px; padding: 32px 36px; box-shadow: 0 16px 48px rgba(0,0,0,.5); }
+.cta .ctatxt { font-weight: 800; line-height: 1.15; }
+.cta .botao { display: inline-block; margin-top: 22px; background: var(--marca); color: var(--sobre-marca, #111); font-weight: 900; border-radius: 999px; padding: 14px 44px 16px; }
+.cta .arroba { margin-top: 16px; opacity: .7; font-weight: 600; }
+
+.vert .titulo { left: 60px; right: 60px; top: 300px; font-size: 104px; }
+.vert .placa { left: 70px; right: 70px; top: 400px; } .vert .placa b { font-size: 52px; } .vert .placa small { font-size: 36px; }
+.vert .legenda { left: 60px; right: 60px; bottom: 470px; font-size: 76px; }
+.vert .fonte { left: 60px; right: 60px; bottom: 400px; text-align: center; }
+.vert .marca { left: 0; right: 0; top: 150px; text-align: center; font-size: 30px; }
+.vert .cta { left: 90px; right: 90px; top: 300px; padding: 26px 30px; } .vert .cta .ctatxt { font-size: 52px; } .vert .cta .botao { font-size: 40px; margin-top: 16px; } .vert .cta .arroba { font-size: 30px; margin-top: 10px; }
+
+.horiz .titulo { left: 90px; width: 880px; top: 250px; font-size: 108px; text-align: left; }
+.horiz .placa { left: 90px; width: 800px; top: 400px; } .horiz .placa b { font-size: 48px; } .horiz .placa small { font-size: 32px; }
+.horiz .legenda { left: 200px; right: 200px; bottom: 70px; font-size: 60px; }
+.horiz .fonte { left: 90px; bottom: 26px; }
+.horiz .marca { right: 60px; top: 60px; font-size: 28px; }
+.horiz .cta { left: 90px; top: 280px; width: 760px; } .horiz .cta .ctatxt { font-size: 52px; } .horiz .cta .botao { font-size: 40px; } .horiz .cta .arroba { font-size: 30px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="{{ID}}" data-start="0" data-width="{{W}}" data-height="{{H}}" data-duration="{{DUR}}">
+  <div id="palco" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="0"></div>
+{{AUDIO}}
+</div>
+<script src="gsap.min.js"></script>
+<script src="video.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

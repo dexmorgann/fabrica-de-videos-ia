@@ -1,0 +1,91 @@
+{
+ "marca": {
+  "arroba": "@seucanal",
+  "cor": "#f4b52a"
+ },
+ "voz": {
+  "motor": "mudo"
+ },
+ "som": false,
+ "cenas": [
+  {
+   "id": "numero",
+   "fala": "A cidade tem dois mil novecentos e oitenta e três habitantes, segundo o censo.",
+   "fonte": "Fonte: dado de exemplo",
+   "pecas": [
+    {
+     "tipo": "rotulo",
+     "texto": "exemplo de número"
+    },
+    {
+     "tipo": "numero",
+     "valor": 2983,
+     "rotulo": "habitantes",
+     "na": "dois mil"
+    }
+   ]
+  },
+  {
+   "id": "barras",
+   "fala": "O custo por pessoa foi de dezoito centavos numa cidade e de um real e setenta e seis na outra.",
+   "fonte": "Fonte: dado de exemplo",
+   "pecas": [
+    {
+     "tipo": "barras",
+     "titulo": "Custo por pessoa",
+     "prefixo": "R$ ",
+     "casas": 2,
+     "itens": [
+      {
+       "nome": "Cidade A",
+       "valor": 0.18,
+       "destaque": true,
+       "na": "dezoito"
+      },
+      {
+       "nome": "Cidade B",
+       "valor": 1.76,
+       "na": "um real"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linha",
+   "fala": "Primeiro veio o anúncio, depois a votação, e por fim a publicação da lei.",
+   "fonte": "Fonte: dado de exemplo",
+   "pecas": [
+    {
+     "tipo": "linha",
+     "titulo": "Em três dias",
+     "itens": [
+      {
+       "data": "6/12",
+       "texto": "O anúncio",
+       "na": "o anúncio"
+      },
+      {
+       "data": "7/12",
+       "texto": "A votação",
+       "na": "a votação"
+      },
+      {
+       "data": "8/12",
+       "texto": "A *publicação* da lei",
+       "na": "a publicação"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fim",
+   "fala": "E você, o que acha? Comenta aí.",
+   "respiro": {
+    "texto": "O que\n*você* acha?",
+    "cor": "vermelho"
+   }
+  }
+ ]
+}

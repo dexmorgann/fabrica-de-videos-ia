@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{TITULO}}</title>
+<style>
+@font-face { font-family: "Gordo"; src: url("fontes/Anton-Regular.ttf"); }
+@font-face { font-family: "Texto"; src: url("fontes/DMSans.ttf"); font-weight: 100 1000; }
+@font-face { font-family: "Fita"; src: url("fontes/vt323.woff2"); }
+html, body { margin: 0; background: #000; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+#palco { position: absolute; inset: 0; overflow: hidden; font-family: "Texto", sans-serif; color: #fff; }
+#fundos { position: absolute; inset: 0; background: #000; will-change: filter; }
+.fv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; opacity: 0; will-change: transform, opacity, filter, clip-path; }
+.fv .cromo { position: absolute; inset: 0; border: 10px solid #1f48c4; box-shadow: 0 0 0 4px #0a246a inset; opacity: 0; }
+.fv .cromo b { position: absolute; left: 0; right: 0; top: 0; height: 110px; background: linear-gradient(180deg, #3a80f2, #1f48c4 60%, #1941a5); color: #fff; font: 800 66px 'Texto', sans-serif; line-height: 104px; padding-left: 36px; }
+.fv .cromo i { position: absolute; right: 22px; top: 18px; width: 76px; height: 72px; border-radius: 10px; background: #d8442c; border: 4px solid #fff; box-sizing: border-box; }
+.papel-rasgo { position: absolute; inset: 0; background: #f3efe4; opacity: 0; }
+.fv video { width: 100%; height: 100%; display: block; }
+#sobre, #topo { position: absolute; inset: 0; }
+#sobre > div, #topo > div { position: absolute; opacity: 0; will-change: transform, opacity; }
+
+/* fita: linhas, chuvisco, letreiro */
+.linhas { inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, rgba(0,0,0,0) 2px 5px); mix-blend-mode: multiply; }
+.chuva { inset: -20px; background-image: url("ruido.png"); background-size: 640px 360px; mix-blend-mode: screen; }
+.sombra { inset: 0; background: radial-gradient(75% 75% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+.osd { inset: 0; font-family: "Fita", monospace; font-size: 62px; color: #e9e9e9; text-shadow: 3px 0 0 rgba(255,0,60,.45), -3px 0 0 rgba(0,200,255,.45); letter-spacing: 2px; }
+.osd .play { position: absolute; left: 300px; top: 70px; }
+.osd .sp { position: absolute; left: 300px; bottom: 70px; }
+.osd .cont { position: absolute; right: 300px; bottom: 70px; }
+.osd .nome { position: absolute; left: 260px; right: 260px; top: 440px; text-align: center; font-size: 96px; line-height: 1.05; text-transform: uppercase; }
+.estatica { inset: -20px; background-image: url("ruido.png"); background-size: 960px 540px; }
+.faixa-ruido { left: 0; right: 0; height: 90px; background: rgba(255,255,255,.16); filter: blur(6px); }
+.preto { inset: 0; background: #000; }
+
+/* título digitado */
+.digitado { left: 120px; right: 120px; top: 330px; text-align: center; font-family: "Fita", monospace; font-size: 190px; line-height: .98; text-transform: uppercase; color: #f2f2f2; text-shadow: 4px 0 0 rgba(255,0,60,.5), -4px 0 0 rgba(0,200,255,.5); white-space: pre-wrap; }
+.digitado i { display: inline-block; width: .5em; height: .8em; background: #f2f2f2; vertical-align: -0.05em; margin-left: 6px; }
+
+/* foto e meme por cima do vídeo */
+.foto { transform-origin: 50% 50%; }
+.foto img { display: block; width: 100%; }
+.foto.papel { background: #f6f4ee; padding: 14px 14px 18px; box-shadow: 0 26px 60px rgba(0,0,0,.65), 0 2px 0 rgba(0,0,0,.4); }
+.foto.papel small { display: block; margin-top: 10px; font-family: "Fita", monospace; font-size: 34px; line-height: 1; color: #222; }
+.foto.meme { box-shadow: 0 20px 70px rgba(0,0,0,.6); }
+.foto.janela { border: 3px solid #1b3a8a; box-shadow: 12px 14px 0 rgba(0,0,0,.45); }
+
+/* texto por cima */
+.fala { left: 160px; right: 160px; text-align: center; font-weight: 900; font-size: 74px; line-height: 1.1; -webkit-text-stroke: 12px #000; paint-order: stroke fill; }
+.maq { font-family: "Fita", monospace; font-size: 78px; line-height: 1.05; color: #fff; background: rgba(0,0,0,.82); padding: 6px 26px 10px; }
+.risco { font-family: "Gordo"; font-size: 108px; line-height: 1; text-transform: uppercase; color: #fff; -webkit-text-stroke: 10px #000; paint-order: stroke fill; white-space: nowrap; }
+.risco svg { position: absolute; left: -30px; top: 0; width: calc(100% + 60px); height: 100%; overflow: visible; }
+.risco path, .circulo path { fill: none; stroke: #e3171b; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.circulo svg { width: 100%; height: 100%; overflow: visible; }
+.carimbo { font-family: "Gordo"; font-size: 120px; line-height: 1; text-transform: uppercase; color: #e3171b; border: 12px solid #e3171b; padding: 6px 30px 12px; letter-spacing: 4px; background: rgba(0,0,0,.35); }
+
+/* mapa do iceberg: faixas com os tópicos, rolando */
+.mapa-j { inset: 0; overflow: hidden; }
+.mapa { position: absolute; left: 0; top: 0; width: 1920px; }
+.mapa .gelo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; }
+.mapa .grao { position: absolute; inset: 0; z-index: 1; background-image: url('ruido.png'); background-size: 480px 270px; opacity: .1; mix-blend-mode: overlay; }
+.mapa .raios { position: absolute; left: -10%; top: 0; width: 120%; height: 900px; z-index: 1; background: repeating-linear-gradient(100deg, rgba(255,255,255,0) 0 90px, rgba(255,255,255,.12) 130px 170px, rgba(255,255,255,0) 210px 360px); -webkit-mask-image: linear-gradient(180deg, #000, transparent); filter: blur(12px); }
+.mapa .cam b, .mapa .cam span { position: relative; z-index: 2; }
+.cursor { width: 150px; height: 190px; left: 885px; filter: drop-shadow(8px 10px 0 rgba(0,0,0,.45)); }
+.mapa .cam { position: relative; padding: 70px 150px 80px; }
+.mapa .cam b { display: block !important; font-family: "Gordo"; font-weight: 400; font-size: 54px; letter-spacing: 6px; text-transform: uppercase; color: rgba(255,255,255,.62); margin-bottom: 26px; }
+.mapa .cam span { display: inline-block; font-weight: 900; font-size: 62px; line-height: 1.2; margin: 0 46px 14px 0; -webkit-text-stroke: 8px rgba(0,0,0,.55); paint-order: stroke fill; }
+.mapa .cam span:nth-child(odd) { transform: rotate(-1.2deg); } .mapa .cam span:nth-child(3n) { transform: rotate(1.4deg) translateY(8px); }
+.mapa .linha { position: absolute; left: 0; right: 0; top: 0; border-top: 5px dashed rgba(255,255,255,.5); }
+
+/* cartão de camada */
+.camada { inset: 0; overflow: hidden; }
+.camada .azul { position: absolute; inset: -5%; }
+.camada .t1 { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: "Gordo"; font-size: 250px; line-height: 1; letter-spacing: 14px; }
+.camada .t1 span { position: absolute; left: 0; right: 0; }
+.camada .t2 { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-family: "Fita", monospace; font-size: 84px; letter-spacing: 10px; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.musica { left: 0; right: 0; bottom: 120px; text-align: center; font-family: "Fita", monospace; font-size: 46px; color: #fff; text-shadow: 0 2px 8px #000; }
+.musica .onda { display: flex; justify-content: center; align-items: center; gap: 5px; height: 60px; margin-top: 8px; }
+.musica .onda i { width: 5px; background: #fff; }
+
+/* --- v3: janela centralizada, título limpo, névoa, grão e caveira --- */
+.bg-janela { position: absolute; inset: 0; background-size: cover; opacity: 0; }
+.titulo { font-family: "Gordo"; font-size: 120px; line-height: 1.02; letter-spacing: 2px; text-transform: uppercase; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 40px rgba(0,0,0,.8); max-width: 1500px; }
+.titulo.sobrio { font-family: "Texto", sans-serif; font-weight: 500; font-size: 44px; letter-spacing: 10px; text-shadow: 0 2px 18px #000; padding: 26px 220px 26px 40px; background: linear-gradient(90deg, rgba(0,0,0,.82) 55%, transparent); }
+.titulo.sobrio small { display: block; font-size: 30px; letter-spacing: 6px; opacity: .7; margin-top: 14px; text-transform: none; }
+.camada .nevoa { position: absolute; inset: 0; border-bottom: 5px solid rgba(232,228,218,.6); background: linear-gradient(180deg, #0a0d13, #161c27 60%, #1b2230); overflow: hidden; }
+.camada .nevoa i { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(160,174,198,.3), rgba(160,174,198,.09) 55%, transparent 100%); filter: blur(30px); }
+.camada .nevoa b { position: absolute; inset: 0; background: radial-gradient(75% 75% at 50% 48%, transparent 30%, rgba(0,0,0,.88) 100%); }
+.camada.sobria { box-shadow: 0 50px 90px 30px rgba(0,0,0,.9); overflow: visible; }
+.camada.sobria .s1 { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-family: "Gordo"; font-size: 190px; line-height: 1; color: #e8e4da; }
+.camada.sobria .s2 { position: absolute; left: 0; right: 0; top: 625px; text-align: center; font-family: "Texto", sans-serif; font-weight: 500; font-size: 44px; letter-spacing: 16px; text-transform: uppercase; color: rgba(232,228,218,.75); }
+.camada.sobria .s3 { position: absolute; left: 50%; top: 596px; width: 0; height: 2px; background: rgba(232,228,218,.5); transform: translateX(-50%); }
+.caveira { left: 715px; width: 490px; height: 735px; transform-origin: 50% 75%; filter: drop-shadow(0 30px 28px rgba(0,0,0,.85)) drop-shadow(0 0 2px #000); }
+.caveira .recorte { position: absolute; inset: 0; clip-path: polygon(52% 0%, 76% 3%, 93% 15%, 100% 32%, 97% 52%, 87% 64%, 86% 79%, 76% 94%, 53% 100%, 29% 97%, 17% 79%, 14% 65%, 3% 52%, 1% 30%, 10% 13%, 27% 3%); background: #d9d2c0; }
+.caveira img { width: 100%; height: 100%; display: block; mix-blend-mode: multiply; }
+.caveira .recorte::after { content: ""; position: absolute; inset: 0; background-image: url("ruido.png"); background-size: 320px 180px; opacity: .22; mix-blend-mode: overlay; }
+.grao { inset: -20px; background-image: url("ruido.png"); background-size: 640px 360px; mix-blend-mode: overlay; }
+.vinheta { inset: 0; background: radial-gradient(80% 80% at 50% 50%, transparent 45%, rgba(0,0,0,.7) 100%); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="{{ID}}" data-start="0" data-width="1920" data-height="1080" data-duration="{{DUR}}">
+  <div id="palco" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="0">
+    <div id="fundos">
+{{VIDEOS}}
+    </div>
+    <div id="sobre"></div>
+    <div id="topo"></div>
+  </div>
+{{AUDIO}}
+</div>
+<script src="gsap.min.js"></script>
+<script src="video.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

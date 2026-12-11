@@ -1,0 +1,34 @@
+{
+  "formato": "9:16",
+  "tema": "noite",
+  "marca": { "arroba": "@seucanal", "cor": "#ffd34d" },
+  "voz": { "motor": "mudo" },
+  "personagem": { "forma": "gota", "cor": "turquesa", "acessorio": "antena" },
+  "fonte": "NASA",
+  "cenas": [
+    { "fala": "Por que o céu é azul? A resposta está na luz do Sol.",
+      "humor": "pensativo", "gesto": "pensa",
+      "titulo": "Por que o céu\né *azul*?" },
+    { "fala": "A luz do Sol parece branca. Mas ela é a mistura de todas as cores.",
+      "humor": "neutro", "gesto": "aponta",
+      "quadro": { "titulo": "Luz do Sol", "texto": "Branca = *todas as cores*", "na": "parece branca" } },
+    { "fala": "Quando ela entra na atmosfera, bate nas moléculas do ar e se espalha. E o azul se espalha muito mais que o vermelho.",
+      "gesto": "aponta",
+      "quadro": { "titulo": "O que acontece", "itens": [
+        { "texto": "A luz entra na atmosfera", "na": "entra" },
+        { "texto": "Bate nas moléculas do ar", "na": "bate" },
+        { "texto": "O *azul* se espalha mais", "na": "o azul" } ] } },
+    { "fala": "Por isso, pra onde você olha, tem azul chegando no seu olho.",
+      "humor": "surpreso", "gesto": "encolhe",
+      "balao": { "texto": "Azul por *todo lado*!", "na": "tem azul" } },
+    { "fala": "Segue o perfil, que ainda falta o pôr do sol.",
+      "humor": "piscadela", "gesto": "acena",
+      "placa": { "texto": "Segue pra ver *o pôr do sol*" } },
+    { "fala": "No fim da tarde, a luz atravessa muito mais ar. O azul se perde no caminho, e sobram o laranja e o vermelho.",
+      "humor": "neutro", "gesto": "aponta",
+      "quadro": { "titulo": "Pôr do sol", "texto": "O azul *fica pelo caminho*", "sub": "sobram o laranja e o vermelho", "na": "atravessa" } },
+    { "fala": "Agora você já sabe. Manda pra alguém que nunca soube explicar.",
+      "humor": "feliz", "gesto": "comemora",
+      "cta": { "texto": "Manda pra quem\n*nunca soube* explicar", "botao": "Compartilha", "em": 1.0 } }
+  ]
+}

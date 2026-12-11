@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.exemplo
+node_modules/
+.npm/
+__pycache__/
+*.pyc
+saida/
+build/
+.hyperframes/
+audio/
+*.mp4
+*.mp3
+*.wav

@@ -1,0 +1,163 @@
+{
+  "titulo": "O mapa mentiu pra você",
+  "formato": "9:16",
+  "tema": "noite",
+  "marca": {
+    "arroba": "@seucanal",
+    "cor": "#ffd34d"
+  },
+  "voz": {
+    "motor": "mudo"
+  },
+  "cenas": [
+    {
+      "id": "gancho",
+      "fala": "O mapa que você viu na escola mentiu pra você.",
+      "camera": "mundo",
+      "titulo": {
+        "texto": "O mapa da escola\n*mentiu* pra você",
+        "em": 0.1
+      }
+    },
+    {
+      "id": "comparacao",
+      "fala": "Nele, a Groenlândia parece maior que o Brasil.",
+      "camera": {
+        "alvo": [
+          "GRL",
+          "BRA"
+        ],
+        "margem": 0.04
+      },
+      "acender": [
+        {
+          "id": "GRL",
+          "cor": "azul",
+          "na": "Groenlândia",
+          "ate": "tamanho-real"
+        },
+        {
+          "id": "BRA",
+          "cor": "verde",
+          "na": "Brasil",
+          "ate": "video"
+        }
+      ],
+      "rotulos": [
+        {
+          "id": "GRL",
+          "na": "Groenlândia"
+        },
+        {
+          "id": "BRA",
+          "na": "Brasil"
+        }
+      ]
+    },
+    {
+      "id": "tamanho-real",
+      "fala": "Mas arrasta ela até aqui e olha o tamanho real: o Brasil é quase quatro vezes maior.",
+      "camera": {
+        "alvo": "BRA",
+        "margem": 0.2
+      },
+      "mover": {
+        "id": "GRL",
+        "para": [
+          -52,
+          -11
+        ],
+        "cor": "azul",
+        "na": "arrasta",
+        "dur": 1.8
+      },
+      "contador": {
+        "valor": 3.9,
+        "casas": 1,
+        "sufixo": "x",
+        "rotulo": "o Brasil é maior que a Groenlândia",
+        "na": "quase",
+        "dur": 1.0
+      },
+      "fonte": "IBGE e Statistics Greenland"
+    },
+    {
+      "id": "europa",
+      "fala": "Agora coloca o Brasil em cima da Europa: ele vai de Lisboa até Moscou. Segue o perfil pra ver mais mapas assim.",
+      "camera": {
+        "centro": [
+          16,
+          50
+        ],
+        "largura_graus": 68
+      },
+      "mover": {
+        "id": "BRA",
+        "para": [
+          15,
+          50
+        ],
+        "cor": "verde",
+        "na": "coloca",
+        "dur": 1.6
+      },
+      "alfinetes": [
+        {
+          "lugar": "Lisboa",
+          "na": "Lisboa",
+          "lado": "dir"
+        },
+        {
+          "lugar": "Moscou",
+          "na": "Moscou",
+          "lado": "esq"
+        }
+      ],
+      "placa": {
+        "texto": "Segue pra mais *mapas* assim",
+        "na": "Segue"
+      }
+    },
+    {
+      "id": "amazonas",
+      "fala": "E só o estado do Amazonas é maior que França, Espanha e Alemanha juntas.",
+      "camera": {
+        "alvo": "BRA",
+        "margem": 0.06
+      },
+      "estados": true,
+      "acender": {
+        "id": "BR-AM",
+        "cor": "destaque",
+        "na": "Amazonas",
+        "pulso": true
+      },
+      "rotulos": {
+        "id": "BR-AM",
+        "na": "Amazonas",
+        "cor": "#1a1a1a"
+      },
+      "contador": {
+        "valor": 1559000,
+        "sufixo": " km²",
+        "rotulo": "área do Amazonas",
+        "na": "maior",
+        "dur": 1.2
+      },
+      "fonte": "IBGE"
+    },
+    {
+      "id": "final",
+      "fala": "Qual desses te surpreendeu mais? Comenta aí.",
+      "camera": {
+        "alvo": "BRA",
+        "margem": 0.3
+      },
+      "cta": {
+        "texto": "Qual te *surpreendeu* mais?",
+        "botao": "Comenta aí",
+        "em": 0.2
+      }
+    }
+  ]
+}
