@@ -1,5 +1,12 @@
 # 🎬 Fábrica de vídeos narrados com IA
 
+[![testes](https://github.com/dexmorgann/fabrica-de-videos-ia/actions/workflows/testes.yml/badge.svg)](https://github.com/dexmorgann/fabrica-de-videos-ia/actions/workflows/testes.yml)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?logo=ffmpeg&logoColor=white)
+
+🇺🇸 [Read in English](README.en.md)
+
 **10 skills que transformam um roteiro em vídeo pronto (mp4), sem editor de vídeo.**
 Para Reels, Shorts e TikTok (9:16) e YouTube (16:9), em qualquer nicho.
 
@@ -8,13 +15,21 @@ junto com o motor que monta as cenas e os scripts que geram a voz e renderizam.
 Eu desenhei os formatos, as regras de edição e os testes dirigindo agentes de IA, e uso essas skills
 em produção no canal [@politicagemreal](https://www.instagram.com/politicagemreal/).
 
-![Exemplo do formato dossiê: número que sobe, barras, linha do tempo, legenda que acende na palavra falada](docs/exemplo-dossie.jpg)
+![Demonstração: exemplos dos formatos mapa, ranking, comparação e desafio rodando](docs/demo.gif)
+
+*Rascunhos gerados pelos próprios exemplos do repositório, sem voz e sem custo. Os vídeos inteiros estão em [`docs/demos`](docs/demos).*
 
 ## Como funciona
 
-```
-roteiro (video.json) ──► voz com o tempo de cada palavra ──► cenas em HTML animado ──► render ──► mp4
-                         ElevenLabs ou voz grátis             GSAP + motor da skill      HyperFrames + FFmpeg
+```mermaid
+flowchart LR
+    A["Roteiro<br/>video.json"] --> B["Voz<br/>ElevenLabs ou grátis<br/>tempo de cada palavra"]
+    B --> C["Montagem<br/>peças presas na palavra falada"]
+    C --> D["Cenas em HTML<br/>GSAP + motor da skill"]
+    D --> E["Render<br/>HyperFrames + FFmpeg"]
+    E --> F["Revisão<br/>fotos de instantes<br/>e rascunho"]
+    F --> G["mp4 final"]
+    G --> H["Publicação<br/>time de agentes"]
 ```
 
 1. O roteiro é um `video.json`: cada cena tem a fala e as peças que entram na tela.
@@ -48,6 +63,14 @@ roteiro (video.json) ──► voz com o tempo de cada palavra ──► cenas e
 - **Teste barato antes do caro.** Fotos de instantes e rascunho mudo antes de gastar voz e render.
 - **Nada de mídia de terceiros dentro do repositório.** Os exemplos usam dados fictícios e imagens desenhadas;
   fontes e mapas têm licença livre (ver `LICENCAS.md` de cada skill).
+
+## Testes automáticos
+
+A cada envio, o GitHub Actions ([`testes.yml`](.github/workflows/testes.yml)) confere três coisas:
+
+1. todos os scripts Python compilam;
+2. o exemplo de cada uma das 8 skills de vídeo monta do roteiro até as cenas;
+3. o exemplo do mapa renderiza de verdade em mp4, e o vídeo fica disponível para baixar na página do teste.
 
 ## Como usar
 

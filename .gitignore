@@ -12,3 +12,4 @@ audio/
 *.mp4
 *.mp3
 *.wav
+!docs/demos/*.mp4
