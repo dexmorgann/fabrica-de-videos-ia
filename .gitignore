@@ -13,4 +13,6 @@ audio/
 *.mp3
 *.wav
 !docs/demos/*.mp4
-gsap.min.js
+skills/desafio-narrado/motor/gsap.min.js
+skills/linha-do-tempo/motor/gsap.min.js
+skills/personagem-narrado/motor/gsap.min.js
