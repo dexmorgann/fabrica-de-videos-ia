@@ -66,11 +66,36 @@ flowchart LR
 
 ## Testes automáticos
 
-A cada envio, o GitHub Actions ([`testes.yml`](.github/workflows/testes.yml)) confere três coisas:
+A cada envio, o GitHub Actions ([`testes.yml`](.github/workflows/testes.yml)) confere quatro coisas:
 
 1. todos os scripts Python compilam;
 2. o exemplo de cada uma das 8 skills de vídeo monta do roteiro até as cenas;
-3. o exemplo do mapa renderiza de verdade em mp4, e o vídeo fica disponível para baixar na página do teste.
+3. o conferidor de vídeo pega vídeos com defeito feitos de propósito (tela preta longa, imagem congelada, duração errada, narração sem som, silêncio no meio);
+4. o exemplo do mapa renderiza de verdade em mp4, passa pelo conferidor e entra no registro. O vídeo, o resultado da conferência e o registro ficam disponíveis para baixar na página do teste.
+
+## Conferência de qualidade e registro dos renders
+
+Todo vídeo pronto passa por [`ferramentas/conferir.py`](ferramentas/conferir.py) antes de ser publicado. Ele funciona com todas as skills, porque cada uma grava a duração e o tamanho planejados em `saida/tempos.txt`:
+
+| Teste | Reprova quando | Avisa quando |
+|---|---|---|
+| Vídeo abre | o arquivo não existe ou está corrompido | — |
+| Duração certa | passa de 0,5 s de diferença do planejado | — |
+| Tamanho certo | a proporção está errada | o rascunho saiu menor, na mesma proporção |
+| Sem tela preta | preto por 2,5 s ou mais | preto por 1 s ou mais (pode ser transição) |
+| Sem imagem congelada | — | a mesma imagem por 4 s ou mais, antes do final |
+| Som | era para ter narração e o vídeo saiu mudo | silêncio de 2,5 s ou mais no meio; volume fora de −20 a −9 LUFS |
+
+O conferidor tem os próprios testes ([`ferramentas/testes`](ferramentas/testes/test_conferir.py)). Eles fabricam vídeos pequenos com defeito usando o FFmpeg e confirmam que cada defeito é pego e que o vídeo sem defeito passa.
+
+Para renderizar com registro, use o atalho. Ele roda a skill, roda o conferidor e acrescenta uma linha em `registro/renders.jsonl` com o tempo gasto, o custo estimado da narração, os avisos, os erros e o resultado da conferência:
+
+```bash
+python3 ferramentas/produzir.py mapa-narrado skills/mapa-narrado/exemplo --rascunho
+python3 ferramentas/resumo.py --ultimos 10
+```
+
+O resumo mostra a taxa de acerto, o tempo típico de render de cada skill, os segundos de render por segundo de vídeo, o dinheiro gasto com narração e os problemas que mais se repetem. A narração só conta como paga quando a voz foi gerada de novo (as skills reaproveitam o áudio guardado quando o texto e a voz não mudaram).
 
 ## Como usar
 

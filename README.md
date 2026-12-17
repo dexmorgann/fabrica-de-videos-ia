@@ -70,7 +70,32 @@ On every push, GitHub Actions ([`testes.yml`](.github/workflows/testes.yml)) che
 
 1. every Python script compiles;
 2. the example of each of the 8 video skills builds from script to scenes;
-3. the map example really renders to mp4, and the video can be downloaded from the test run page.
+3. the video checker catches broken videos made on purpose (long black screen, frozen image, wrong length, missing narration, silence in the middle);
+4. the map example really renders to mp4, passes the checker and is logged. The video, the check result and the log can be downloaded from the test run page.
+
+## Quality checks and run log
+
+Every finished video goes through [`ferramentas/conferir.py`](ferramentas/conferir.py) before it is published. It works with all skills, because each one writes the planned length and size to `saida/tempos.txt`:
+
+| Check | Fails when | Warns when |
+|---|---|---|
+| Video opens | the file is missing or corrupted | — |
+| Right length | it is more than 0.5 s off the plan | — |
+| Right size | the aspect ratio is wrong | a draft came out smaller, same aspect ratio |
+| No black screen | black for 2.5 s or more | black for 1 s or more (may be a transition) |
+| No frozen image | — | the same frame for 4 s or more, before the ending |
+| Sound | narration was expected and the video has no audio | silence of 2.5 s or more in the middle; loudness outside −20 to −9 LUFS |
+
+The checker has its own tests ([`ferramentas/testes`](ferramentas/testes/test_conferir.py)). They build small broken videos with FFmpeg and confirm that each defect is caught and that a clean video passes.
+
+To render with logging, use the wrapper. It runs the skill, runs the checker and appends one line to `registro/renders.jsonl` with the time spent, the estimated narration cost, warnings, errors and check results:
+
+```bash
+python3 ferramentas/produzir.py mapa-narrado skills/mapa-narrado/exemplo --rascunho
+python3 ferramentas/resumo.py --ultimos 10
+```
+
+The summary shows the success rate, the typical render time per skill, render seconds per second of video, the money spent on narration and the most frequent problems. Narration is only counted as paid when the voice was actually generated again (the skills reuse the cached audio when the text and voice have not changed).
 
 ## Usage
 

@@ -3,7 +3,8 @@ name: testes
 # Confere a cada envio se as skills continuam funcionando:
 # 1. todos os scripts Python compilam;
 # 2. o exemplo de cada skill monta (roteiro -> tempo das palavras -> cenas), com voz muda e grátis;
-# 3. o exemplo do mapa renderiza de verdade em mp4 (rascunho), e o vídeo fica disponível para baixar.
+# 3. o conferidor de vídeo reprova os vídeos com defeito de propósito (tela preta, congelado, sem som...);
+# 4. o exemplo do mapa renderiza de verdade em mp4 (rascunho), passa pela conferência e é anotado no registro.
 
 on:
   push:
@@ -20,7 +21,19 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python -m compileall -q skills
+      - run: python -m compileall -q skills ferramentas
+
+  conferidor:
+    name: conferidor reprova vídeo ruim
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get -o Acquire::Retries=3 update -qq && sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends ffmpeg
+      - run: python -m unittest discover ferramentas/testes -v
 
   montar:
     name: monta ${{ matrix.skill }}
@@ -50,8 +63,8 @@ jobs:
       - run: python skills/${{ matrix.skill }}/scripts/produzir.py skills/${{ matrix.skill }}/exemplo --ate montar
 
   render:
-    name: renderiza o exemplo do mapa
-    needs: montar
+    name: renderiza e confere o exemplo do mapa
+    needs: [montar, conferidor]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -63,10 +76,18 @@ jobs:
         with:
           node-version: "22"
       - run: sudo apt-get -o Acquire::Retries=3 update -qq && sudo apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends ffmpeg
-      - run: python skills/mapa-narrado/scripts/produzir.py skills/mapa-narrado/exemplo --rascunho
+      - run: python ferramentas/produzir.py mapa-narrado skills/mapa-narrado/exemplo --rascunho
+      - name: resumo na página do teste
+        if: always()
+        run: |
+          { echo '### Conferência do vídeo de exemplo'; echo '```'; python ferramentas/conferir.py skills/mapa-narrado/exemplo || true
+            echo; python ferramentas/resumo.py; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: video-exemplo-mapa
           path: |
             skills/mapa-narrado/exemplo/saida/*.mp4
             skills/mapa-narrado/exemplo/saida/folha.jpg
+            skills/mapa-narrado/exemplo/saida/conferencia.json
+            registro/renders.jsonl
